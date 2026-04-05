@@ -3,11 +3,7 @@ const { env } = require('../config/env');
 const { User } = require('../models/user.model');
 const { ApiError } = require('../utils/apiError');
 
-/**
- * JWT authentication middleware.
- * Extracts token from Authorization header, verifies it,
- * and attaches the user object to req.user.
- */
+//JWT authentication middleware.
 const authenticate = async (req, res, next) => {
   try {
     const authHeader = req.headers.authorization;

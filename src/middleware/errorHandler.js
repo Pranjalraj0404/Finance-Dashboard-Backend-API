@@ -4,16 +4,10 @@ const { ApiError } = require('../utils/apiError');
 const { logger } = require('../config/logger');
 const { env } = require('../config/env');
 
-/**
- * Central error handler middleware.
- * Handles ApiError, Zod validation errors, Mongoose errors,
- * and unknown errors. Strips sensitive info in production.
- */
-// eslint-disable-next-line no-unused-vars
+//Central error handler middleware.
 const errorHandler = (err, req, res, next) => {
   logger.error({ err, url: req.originalUrl, method: req.method }, 'Error occurred');
 
-  // Custom API errors
   if (err instanceof ApiError) {
     return res.status(err.statusCode).json({
       success: false,
